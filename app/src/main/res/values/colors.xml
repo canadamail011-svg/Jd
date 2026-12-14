@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="glitch_red">#FFFF1A1A</color>
+    <color name="terminal_green">#FF00FF41</color>
+    <color name="icon_bg">#FF050505</color>
+</resources>
