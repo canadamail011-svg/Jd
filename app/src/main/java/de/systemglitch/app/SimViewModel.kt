@@ -90,6 +90,10 @@ class SimViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var frequency by mutableIntStateOf(prefs.frequency)
         private set
+    var autoWallpaper by mutableStateOf(prefs.autoWallpaper)
+        private set
+    fun updateAutoWallpaper(v: Boolean) { autoWallpaper = v; prefs.autoWallpaper = v }
+
     var wallpaperChanged by mutableStateOf(prefs.wallpaperChanged)
         private set
     var wallpaperBusy by mutableStateOf(false)

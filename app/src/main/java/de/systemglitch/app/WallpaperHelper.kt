@@ -46,6 +46,10 @@ object WallpaperHelper {
         }
     }
 
+    /** Stellt sicher, dass eine Sicherung des Originals existiert. false = Original nicht sicherbar. */
+    fun ensureBackup(ctx: Context, prefs: Prefs): Boolean =
+        try { backupIfNeeded(ctx, WallpaperManager.getInstance(ctx), prefs) } catch (e: Throwable) { false }
+
     data class Outcome(val ok: Boolean, val message: String)
 
     fun setFromUri(ctx: Context, uri: Uri, target: WallTarget, prefs: Prefs): Outcome {

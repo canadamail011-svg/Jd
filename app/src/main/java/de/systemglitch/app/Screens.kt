@@ -83,7 +83,11 @@ private fun folderInfo(vm: SimViewModel): String = when {
 // =====================================================================
 
 @Composable
-fun HomeScreen(vm: SimViewModel, pickFolder: () -> Unit) {
+fun HomeScreen(vm: SimViewModel, host: HostActions) {
+    val pickFolder = host.pickFolder
+    @Suppress("UNUSED_VARIABLE") val tick = host.tick
+    val hasOverlay = host.hasOverlay()
+    val hasAll = host.hasAllFiles()
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -108,7 +112,43 @@ fun HomeScreen(vm: SimViewModel, pickFolder: () -> Unit) {
         }
 
         Spacer(Modifier.height(20.dp))
-        GButton("▶  SIMULATION STARTEN", { vm.startSimulation() }, Modifier.fillMaxWidth(), GC.Red)
+        Panel {
+            Label("ÜBER ALLE APPS (OVERLAY-MODUS)", GC.Red, 13, true)
+            Spacer(Modifier.height(6.dp))
+            Label(
+                "Pop-ups, Bilder, Videos mit Ton, Glitch, Fake-Sperrbildschirm und Neustart erscheinen über allen " +
+                    "anderen Apps und dem Startbildschirm. Eine Benachrichtigung mit BEENDEN-Knopf bleibt immer sichtbar; " +
+                    "jedes Vollbild-Overlay hat ein ✕, die Zurück-Taste schließt es.",
+                GC.Grey, 12
+            )
+            Spacer(Modifier.height(10.dp))
+            Label(
+                if (hasOverlay) "✔ Einblenden über anderen Apps erlaubt" else "✘ Einblenden über anderen Apps fehlt",
+                if (hasOverlay) GC.Green else GC.Red, 12, true
+            )
+            if (!hasOverlay) {
+                Spacer(Modifier.height(6.dp))
+                GButton("ERLAUBEN", host.openOverlaySettings)
+            }
+            Spacer(Modifier.height(8.dp))
+            Label(
+                if (hasAll) "✔ Alle-Dateien-Zugriff (für Hintergrund-Sicherung)" else "✘ Alle-Dateien-Zugriff nicht erteilt (optional)",
+                if (hasAll) GC.Green else GC.DimGreen, 12, true
+            )
+            if (!hasAll) {
+                Spacer(Modifier.height(6.dp))
+                GButton("ERLAUBEN", host.requestAllFiles)
+            }
+            Spacer(Modifier.height(12.dp))
+            if (OverlayState.running) {
+                GButton("■ OVERLAY BEENDEN", host.stopOverlay, Modifier.fillMaxWidth(), GC.Red)
+            } else {
+                GButton("⚡ ÜBER ALLE APPS STARTEN", host.startOverlay, Modifier.fillMaxWidth(), GC.Red)
+            }
+        }
+
+        Spacer(Modifier.height(20.dp))
+        GButton("▶  SIMULATION NUR IN DER APP", { vm.startSimulation() }, Modifier.fillMaxWidth(), GC.Red)
         Spacer(Modifier.height(10.dp))
         GButton("HINTERGRUNDBILD", { vm.screen = Screen.WALLPAPER }, Modifier.fillMaxWidth())
         Spacer(Modifier.height(10.dp))
@@ -147,7 +187,8 @@ private fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Un
 }
 
 @Composable
-fun SettingsScreen(vm: SimViewModel, pickFolder: () -> Unit) {
+fun SettingsScreen(vm: SimViewModel, host: HostActions) {
+    val pickFolder = host.pickFolder
     val sliderColors = SliderDefaults.colors(
         thumbColor = GC.Red, activeTrackColor = GC.Red, inactiveTrackColor = Color(0xFF330000)
     )
@@ -173,6 +214,7 @@ fun SettingsScreen(vm: SimViewModel, pickFolder: () -> Unit) {
             SwitchRow("Bilder als Pop-ups", vm.imagesEnabled) { vm.updateImagesEnabled(it) }
             SwitchRow("Videos abspielen (mit Ton)", vm.videosEnabled) { vm.updateVideosEnabled(it) }
             SwitchRow("Horror-Effekte (Glitch, Flackern, Schock-Sounds)", vm.effectsEnabled) { vm.updateEffectsEnabled(it) }
+            SwitchRow("Overlay-Modus: Hintergrundbild zufällig ändern (wird am Ende wiederhergestellt)", vm.autoWallpaper) { vm.updateAutoWallpaper(it) }
         }
 
         Spacer(Modifier.height(14.dp))

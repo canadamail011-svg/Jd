@@ -35,6 +35,11 @@ class Prefs(context: Context) {
         get() = sp.getInt("frequency", 3)
         set(v) { sp.edit().putInt("frequency", v).apply() }
 
+    /** Im Overlay-Modus das Hintergrundbild zufällig wechseln (wird am Ende wiederhergestellt). */
+    var autoWallpaper: Boolean
+        get() = sp.getBoolean("auto_wallpaper", false)
+        set(v) { sp.edit().putBoolean("auto_wallpaper", v).apply() }
+
     var wallpaperChanged: Boolean
         get() = sp.getBoolean("wallpaper_changed", false)
         set(v) { sp.edit().putBoolean("wallpaper_changed", v).apply() }

@@ -4,6 +4,14 @@
     <!-- Nur für das optionale, vom Nutzer ausgelöste Setzen/Wiederherstellen des Hintergrundbilds -->
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
 
+    <!-- Overlay-Modus: Einblenden über anderen Apps (vom Nutzer in den Systemeinstellungen zu erlauben) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Optional: erlaubt auf neuen Android-Versionen die Sicherung des aktuellen Hintergrundbilds -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
@@ -23,5 +31,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <service
+            android:name=".OverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-started, clearly visible horror simulation overlay with stop button" />
+        </service>
     </application>
 </manifest>
