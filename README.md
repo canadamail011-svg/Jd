@@ -27,6 +27,18 @@ Es wird nichts wirklich gesperrt, gelöscht, gesendet oder gesammelt.
   Beim Beenden werden Coroutines, Sounds, Pop-ups und Terminal vollständig aufgeräumt.
 - Einzige Berechtigung: `SET_WALLPAPER` (normale Berechtigung), nur genutzt auf deinen ausdrücklichen Klick.
 
+## Overlay-Modus (über allen Apps)
+
+Auf dem Startbildschirm: **⚡ ÜBER ALLE APPS STARTEN**. Beim ersten Mal erlaubst du in den Systemeinstellungen
+„Über anderen Apps einblenden“ und Benachrichtigungen. Danach erscheinen Bilder, Videos mit Ton, Fake-Meldungen,
+Glitch/Flackern, Terminal, Fake-Ladebalken, Fake-Neustart und der Fake-Sperrbildschirm über allen Apps.
+
+- **Beenden**: Benachrichtigung → BEENDEN (immer sichtbar), oder in der App „OVERLAY BEENDEN“.
+- Jedes Vollbild-Overlay hat ein ✕; die Zurück-Taste schließt es. Home, Navigation, Notruf, Ausschalten bleiben unberührt.
+- **Hintergrund ändern**: Einstellungen → „Overlay-Modus: Hintergrundbild zufällig ändern“. Das Original wird vorher gesichert
+  und beim Beenden wiederhergestellt. Kann Android das Original nicht herausgeben, wird nichts geändert –
+  dann auf dem Startbildschirm den „Alle-Dateien-Zugriff“ erlauben.
+
 ## APK erstellen
 
 Voraussetzungen: **Android Studio** (Koala/Ladybug oder neuer) mit Android SDK 34 und JDK 17 (in Android Studio enthalten).
